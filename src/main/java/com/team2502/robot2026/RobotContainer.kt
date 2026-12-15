@@ -91,7 +91,8 @@ class RobotContainer {
                 .withRotationalRate(rotationRate * Constants.Drivetrain.MAX_ANGULAR_VELOCITY_RADIANS_PER_SECOND)
         }
 
-        turretSubsystem.defaultCommand = setTurretCommand { MathUtil.applyDeadband(-operator.z, 0.02) }
+        // turretSubsystem.defaultCommand = setTurretCommand { MathUtil.applyDeadband(-operator.z, 0.5) }
+        turretSubsystem.defaultCommand = setTurretCommand { MathUtil.applyDeadband(0.0, 0.5) }
 
 
         // Bindings
