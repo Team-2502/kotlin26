@@ -70,11 +70,13 @@ class ShooterSubsystem : CoroutineSubsystem {
     }
 
     fun setShooterSpeed(velocity: Double) {
+        state = "RUNNING"
         shooterLeftMotor.setControl(shooterVelocityDutyCycleRequest.withVelocity(velocity))
         shooterRightMotor.setControl(shooterVelocityDutyCycleRequest.withVelocity(velocity))
     }
 
     fun setHoodPosition(position: Double) {
+        state = "RUNNING"
         val hoodZero = this.hoodZeroPosition
         if (hoodZero == null) {
             print("[WARNING]: hoodZeroPosition was null when pointTo was called")
@@ -88,6 +90,7 @@ class ShooterSubsystem : CoroutineSubsystem {
 
     /** points turret to a ROBOT relative angle, with 0 being away from intake **/
     fun pointTo(angle: Rotation2d) {
+        state = "RUNNING"
         val turretZero = this.turretZeroPosition
         if (turretZero == null) {
             print("[WARNING]: turretZeroPosition was null when pointTo was called")
