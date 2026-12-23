@@ -2,6 +2,7 @@ package com.team2502.robot2026.control.teleop
 
 import com.team2502.lib.Localization.awaitNewPose
 import com.team2502.robot2026.Constants
+import com.team2502.robot2026.subsystems.DrivetrainSubsystem
 import com.team2502.robot2026.subsystems.RobotContainer
 import kotlin.math.PI
 import kotlin.math.roundToLong
@@ -22,6 +23,10 @@ class DrivetrainControl(private val robotContainer: RobotContainer) {
 				} else {
 					rotationRate =
 						robotContainer.driverRightJoystick.twist * Constants.Drivetrain.MAX_ANGULAR_VELOCITY_RADIANS_PER_SECOND
+				}
+
+				if (robotContainer.driverRightJoystick.leftThumbButton) {
+					robotContainer.drivetrain.updateRobotHeading()
 				}
 
 				val velX =

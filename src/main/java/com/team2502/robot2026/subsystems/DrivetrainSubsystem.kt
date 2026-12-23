@@ -108,5 +108,9 @@ class DrivetrainSubsystem : CoroutineSubsystem {
         )
     }
 
+    fun updateRobotHeading() {
+        drivetrainSubsystem.seedFieldCentric()
+    }
+
     class SpeedLimiter(val directionX: Double, val directionY: Double)
 }

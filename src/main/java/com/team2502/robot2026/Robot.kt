@@ -4,16 +4,12 @@
 package com.team2502.robot2026
 
 import com.team2502.lib.CoroutineRobot
-import com.team2502.robot2026.control.autonomous.AutonomousControl
 import com.team2502.robot2026.control.teleop.TeleopControl
-import com.team2502.robot2026.control.test.TestControl
 import com.team2502.robot2026.subsystems.RobotContainer
 
 class Robot : CoroutineRobot() {
 	private val robotContainer = RobotContainer()
-	private val autonomousControl = AutonomousControl(robotContainer)
 	private val teleopControl = TeleopControl(robotContainer)
-	private val testControl = TestControl(robotContainer)
 
 	override fun robotInit() {
 		robotContainer.initialize()
@@ -24,15 +20,15 @@ class Robot : CoroutineRobot() {
 	}
 
 	override suspend fun runAutonomous() {
-		autonomousControl.run()
+
+	}
+
+	override suspend fun runTest() {
+
 	}
 
 	override suspend fun runTeleop() {
 		teleopControl.run()
-	}
-
-	override suspend fun runTest() {
-		testControl.run()
 	}
 
 	override suspend fun runDisabled() {

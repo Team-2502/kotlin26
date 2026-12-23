@@ -15,15 +15,12 @@ import com.team2502.robot2026.RobotCAN.SHOOTER_LEFT
 import com.team2502.robot2026.RobotCAN.SHOOTER_RIGHT
 import com.team2502.robot2026.RobotCAN.TURRET
 import com.team2502.robot2026.RobotCAN.TURRET_ENCODER
-import com.team2502.robot2026.control.common.ShotSolution
 import edu.wpi.first.math.MathUtil.angleModulus
 import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.networktables.NetworkTableInstance
-import kotlinx.coroutines.delay
 import java.io.File
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.time.Duration.Companion.milliseconds
 
 class ShooterSubsystem : CoroutineSubsystem {
     private val shooterLeftMotor = SHOOTER_LEFT.create()
@@ -72,19 +69,12 @@ class ShooterSubsystem : CoroutineSubsystem {
         turretMotor.stopMotor()
     }
 
-    fun aimAndShoot(shot: ShotSolution) {
-        state = "RUNNING"
-        setShooterSpeed(shot.flywheelSpeed)
-        setHoodPosition(shot.hoodPosition)
-        pointTo(shot.turretAngle)
-    }
-
-    private fun setShooterSpeed(velocity: Double) {
+    fun setShooterSpeed(velocity: Double) {
         shooterLeftMotor.setControl(shooterVelocityDutyCycleRequest.withVelocity(velocity))
         shooterRightMotor.setControl(shooterVelocityDutyCycleRequest.withVelocity(velocity))
     }
 
-    private fun setHoodPosition(position: Double) {
+    fun setHoodPosition(position: Double) {
         val hoodZero = this.hoodZeroPosition
         if (hoodZero == null) {
             print("[WARNING]: hoodZeroPosition was null when pointTo was called")
@@ -97,7 +87,7 @@ class ShooterSubsystem : CoroutineSubsystem {
     }
 
     /** points turret to a ROBOT relative angle, with 0 being away from intake **/
-    private fun pointTo(angle: Rotation2d) {
+    fun pointTo(angle: Rotation2d) {
         val turretZero = this.turretZeroPosition
         if (turretZero == null) {
             print("[WARNING]: turretZeroPosition was null when pointTo was called")
@@ -111,18 +101,5 @@ class ShooterSubsystem : CoroutineSubsystem {
             ((wrappedAngle.rotations * MOTOR_TO_TURRET_RATIO) + turretZero.rotations)
                 .coerceIn(currentPositon - TURRET_CLAMP, currentPositon + TURRET_CLAMP)
         turretMotor.setControl(turretPositionRequest.withPosition(targetPosition))
-    }
-
-    fun flywheelSpeed(): Double {
-        return shooterLeftMotor.velocity.valueAsDouble
-    }
-
-    suspend fun waitForShooterSpeed() {
-        while (true) {
-            if (shooterLeftMotor.velocity.valueAsDouble >= 30 &&
-                shooterLeftMotor.velocity.valueAsDouble >= shooterVelocityDutyCycleRequest.Velocity * 0.95)
-                break
-            delay(100.milliseconds)
-        }
     }
 }

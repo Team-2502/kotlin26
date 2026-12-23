@@ -6,7 +6,7 @@ import kotlinx.coroutines.launch
 
 class TeleopControl(robotContainer: RobotContainer) {
 	private val drivetrainControl = DrivetrainControl(robotContainer)
-	private val shooterControl = TeleopShooterControl(robotContainer)
+	private val shooterControl = ShooterControl(robotContainer)
 	private val intakeControl = IntakeControl(robotContainer)
 
 	suspend fun run() {
